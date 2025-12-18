@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <style>
+            body{
+                font-size: 2rem;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+
+            }
+            button{
+                font-size: 2rem;
+                color: white;
+                background-color: turquoise;
+                border-radius: 15px;
+                height:50px;
+                width:40%;
+            }
+            input{
+                font-size: 2rem;
+                color: white;
+                background-color: skyblue;
+                border-radius: 15px;
+                height:50px;
+                width:40%;
+            }
+        </style>
+    </head>
+    <body>
+        <input id="birthdate" type="date">
+        <button id="select">Calculate Age!</button>
+        <script src="https://cdn.jsdelivr.net/npm/luxon@3/build/global/luxon.min.js"></script>
+        <script>
+            const { DateTime } = luxon;
+            const btn = document.getElementById("select");
+            const input= document.getElementById("birthdate")
+            
+            btn.addEventListener("click", () => {
+                const birth = DateTime.fromISO(input.value);
+                const now = DateTime.now();
+                //const output=document.getElementById("output");
+            
+                const diff = now.diff(birth, ["years", "months"]).toObject();
+                //output.innerHTML("You are "+diff.years+"years and"+diff.months+"old")
+                // 1. Create a new paragraph element
+                    const newPara = document.createElement("p");
+
+                    // 2. Set the text content for the new element
+                    newPara.textContent = "You are "+Math.floor(diff.years)+" years and "+Math.floor(diff.months)+" old ";
+
+                    // 3. Append the new element to an existing element (e.g., the body)
+                    document.body.appendChild(newPara);
+
+            
+            });
+            </script>
+            
+
+    </body>
+</html>
